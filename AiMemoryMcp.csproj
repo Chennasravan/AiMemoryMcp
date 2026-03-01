@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AiMemoryMcp</RootNamespace>
+
+    <!-- NuGet Tool Publishing -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>ai-memory-mcp</ToolCommandName>
+    <PackageId>AiMemoryMcp</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Sravan Chenna</Authors>
+    <Description>A local MCP server that gives any AI assistant (Claude, Cursor, VS Code Copilot) persistent memory — save and retrieve Q&amp;A responses across sessions using a local SQLite database.</Description>
+    <PackageTags>mcp;ai;memory;sqlite;claude;copilot;cursor;llm</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/sravanchenna/AiMemoryMcp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.*" />
+    <PackageReference Include="ModelContextProtocol" Version="1.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.*" />
+  </ItemGroup>
+</Project>
