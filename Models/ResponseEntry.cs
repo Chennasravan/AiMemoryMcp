@@ -9,5 +9,6 @@ public class ResponseEntry
     public string Tags { get; set; } = string.Empty;
     public string CreatedAt { get; set; } = string.Empty;
     public int AttachmentCount { get; set; }
+    public bool IsStale { get; set; }
     public List<AttachmentEntry> Attachments { get; set; } = new();
 }

@@ -1,3 +1,5 @@
+using System.Text;
+using System.Text.Json;
 using AiMemoryMcp.Data;
 
 namespace AiMemoryMcp.Api;
@@ -14,10 +16,28 @@ public static class MemoryApi
             if (string.IsNullOrWhiteSpace(req.Question) || string.IsNullOrWhiteSpace(req.Answer))
                 return Results.BadRequest(new { error = "question and answer are required" });
 
+            var similar = DatabaseService.FindSimilar(req.Question);
             var id = DatabaseService.SaveAndReturnId(
                 req.Question, req.Answer, req.SourceAi, req.Tags);
 
-            return Results.Created($"/api/responses/{id}", new { message = "Saved successfully", id });
+            string? warning = null;
+            if (similar.Count > 0)
+            {
+                var first = similar[0];
+                var preview = first.Question.Length > 60 ? first.Question[..60] + "..." : first.Question;
+                warning = $"Similar entry exists (ID: {first.Id}): '{preview}'";
+            }
+
+            return Results.Created($"/api/responses/{id}", new { message = "Saved successfully", id, warning });
+        });
+
+        // PUT /api/responses/{id} — Update a response
+        api.MapPut("/responses/{id:int}", (int id, UpdateRequest req) =>
+        {
+            var result = DatabaseService.Update(id, req.Question, req.Answer, req.SourceAi, req.Tags);
+            return result.Contains("updated")
+                ? Results.Ok(new { message = result })
+                : Results.NotFound(new { error = result });
         });
 
         // POST /api/responses/with-files — Save Q&A with file attachments (multipart/form-data)
@@ -97,6 +117,45 @@ public static class MemoryApi
         {
             var results = DatabaseService.GetRecent(limit ?? 5);
             return Results.Ok(results);
+        });
+
+        // GET /api/responses/export?format=json|markdown&source_ai=optional
+        api.MapGet("/responses/export", (string? format, string? source_ai) =>
+        {
+            var fmt = format ?? "json";
+            var responses = DatabaseService.GetAllResponses(source_ai);
+
+            if (responses.Count == 0)
+                return Results.Ok(new { message = "No responses to export." });
+
+            if (fmt.Equals("markdown", StringComparison.OrdinalIgnoreCase))
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine("# AI Memory Export");
+                sb.AppendLine();
+                foreach (var r in responses)
+                {
+                    sb.AppendLine($"## Entry {r.Id}");
+                    sb.AppendLine($"- **Source:** {r.SourceAi}");
+                    sb.AppendLine($"- **Date:** {r.CreatedAt[..10]}");
+                    if (!string.IsNullOrEmpty(r.Tags))
+                        sb.AppendLine($"- **Tags:** {r.Tags}");
+                    sb.AppendLine();
+                    sb.AppendLine($"**Q:** {r.Question}");
+                    sb.AppendLine();
+                    sb.AppendLine($"**A:** {r.Answer}");
+                    sb.AppendLine();
+                    sb.AppendLine("---");
+                    sb.AppendLine();
+                }
+                var mdBytes = Encoding.UTF8.GetBytes(sb.ToString());
+                return Results.File(mdBytes, "text/markdown", "ai-memory-export.md");
+            }
+
+            // Default: JSON
+            var json = JsonSerializer.Serialize(responses, new JsonSerializerOptions { WriteIndented = true });
+            var jsonBytes = Encoding.UTF8.GetBytes(json);
+            return Results.File(jsonBytes, "application/json", "ai-memory-export.json");
         });
 
         // DELETE /api/responses/{id}

@@ -6,11 +6,8 @@
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Data.Sqlite.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.AI.Abstractions.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
-/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.Binder.dll
-/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.CommandLine.dll
-/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.EnvironmentVariables.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.FileExtensions.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.Json.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Configuration.UserSecrets.dll
@@ -19,8 +16,6 @@
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Diagnostics.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.FileProviders.Abstractions.dll
-/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.FileProviders.Physical.dll
-/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.FileSystemGlobbing.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Hosting.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Hosting.Abstractions.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Logging.dll
@@ -31,7 +26,6 @@
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Logging.EventLog.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Logging.EventSource.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Options.dll
-/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/Microsoft.Extensions.Primitives.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/ModelContextProtocol.dll
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/ModelContextProtocol.Core.dll
@@ -78,3 +72,15 @@
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/AiMemoryMcp.pdb
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/AiMemoryMcp.genruntimeconfig.cache
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/ref/AiMemoryMcp.dll
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/publish/AiMemoryMcp.deps.json
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/bin/Release/net8.0/publish/AiMemoryMcp.runtimeconfig.json
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/AiMemoryMcp.MvcApplicationPartsAssemblyInfo.cache
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/AiMemoryMcp.sourcelink.json
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/staticwebassets.build.json
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/staticwebassets.development.json
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/staticwebassets/msbuild.AiMemoryMcp.Microsoft.AspNetCore.StaticWebAssets.props
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/staticwebassets/msbuild.build.AiMemoryMcp.props
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/staticwebassets/msbuild.buildMultiTargeting.AiMemoryMcp.props
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/staticwebassets/msbuild.buildTransitive.AiMemoryMcp.props
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/staticwebassets.pack.json
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Release/net8.0/scopedcss/bundle/AiMemoryMcp.styles.css

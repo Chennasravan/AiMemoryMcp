@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Text;
+using System.Text.Json;
 using ModelContextProtocol.Server;
 using AiMemoryMcp.Data;
 
@@ -14,7 +16,8 @@ public class MemoryTools
         [Description("The full Codex response text to store verbatim")] string response,
         [Description("Comma-separated tags for easier retrieval (optional)")] string tags = "")
     {
-        return DatabaseService.Save(question, response, "codex", tags);
+        var (msg, _) = DatabaseService.SaveWithDuplicateCheck(question, response, "codex", tags);
+        return msg;
     }
 
     [McpServerTool]
@@ -25,7 +28,20 @@ public class MemoryTools
         [Description("Which AI tool answered (e.g. chatgpt, gemini, claude, copilot)")] string source_ai = "unknown",
         [Description("Comma-separated tags for easier retrieval (e.g. csharp,api,auth)")] string tags = "")
     {
-        return DatabaseService.Save(question, answer, source_ai, tags);
+        var (msg, _) = DatabaseService.SaveWithDuplicateCheck(question, answer, source_ai, tags);
+        return msg;
+    }
+
+    [McpServerTool]
+    [Description("Update an existing saved response. Only provided fields will be changed.")]
+    public string UpdateResponse(
+        [Description("The numeric ID of the response to update")] int id,
+        [Description("New question text (optional)")] string? question = null,
+        [Description("New answer text (optional)")] string? answer = null,
+        [Description("New source AI (optional)")] string? source_ai = null,
+        [Description("New tags (optional)")] string? tags = null)
+    {
+        return DatabaseService.Update(id, question, answer, source_ai, tags);
     }
 
     [McpServerTool]
@@ -40,6 +56,7 @@ public class MemoryTools
             return "No matching responses found.";
 
         return string.Join("\n\n---\n\n", results.Select(r =>
+            (r.IsStale ? "[STALE] " : "") +
             $"[ID: {r.Id}] [{r.SourceAi}] {r.CreatedAt[..10]}" +
             (r.AttachmentCount > 0 ? $" [{r.AttachmentCount} file(s)]" : "") +
             $"\nQ: {r.Question}\n" +
@@ -59,6 +76,7 @@ public class MemoryTools
             return "No responses saved yet. Use save_response to start building your memory.";
 
         return string.Join("\n\n---\n\n", results.Select(r =>
+            (r.IsStale ? "[STALE] " : "") +
             $"[ID: {r.Id}] [{r.SourceAi}] {r.CreatedAt[..10]}" +
             (r.AttachmentCount > 0 ? $" [{r.AttachmentCount} file(s)]" : "") +
             $"\nQ: {r.Question}\n" +
@@ -91,6 +109,45 @@ public class MemoryTools
     public string GetConfig()
     {
         return DatabaseService.GetConfigSummary();
+    }
+
+    [McpServerTool]
+    [Description("Export all saved memories. Returns content as JSON or Markdown. Optionally filter by source AI.")]
+    public string ExportMemories(
+        [Description("Export format: json or markdown")] string format = "json",
+        [Description("Filter by AI source (optional)")] string source_ai = "")
+    {
+        var responses = DatabaseService.GetAllResponses(
+            string.IsNullOrWhiteSpace(source_ai) ? null : source_ai);
+
+        if (responses.Count == 0)
+            return "No responses to export.";
+
+        if (format.Equals("markdown", StringComparison.OrdinalIgnoreCase))
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("# AI Memory Export");
+            sb.AppendLine();
+            foreach (var r in responses)
+            {
+                sb.AppendLine($"## Entry {r.Id}");
+                sb.AppendLine($"- **Source:** {r.SourceAi}");
+                sb.AppendLine($"- **Date:** {r.CreatedAt[..10]}");
+                if (!string.IsNullOrEmpty(r.Tags))
+                    sb.AppendLine($"- **Tags:** {r.Tags}");
+                sb.AppendLine();
+                sb.AppendLine($"**Q:** {r.Question}");
+                sb.AppendLine();
+                sb.AppendLine($"**A:** {r.Answer}");
+                sb.AppendLine();
+                sb.AppendLine("---");
+                sb.AppendLine();
+            }
+            return sb.ToString();
+        }
+
+        // Default: JSON
+        return JsonSerializer.Serialize(responses, new JsonSerializerOptions { WriteIndented = true });
     }
 
     [McpServerTool]

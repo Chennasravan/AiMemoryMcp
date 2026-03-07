@@ -83,3 +83,4 @@
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.AiMemoryMcp.props
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Debug/net8.0/staticwebassets.pack.json
 /home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Debug/net8.0/scopedcss/bundle/AiMemoryMcp.styles.css
+/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/obj/Debug/net8.0/AiMemoryMcp.sourcelink.json
