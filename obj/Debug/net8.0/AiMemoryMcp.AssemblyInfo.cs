@@ -16,7 +16,7 @@ using System.Reflection;
     "persistent memory — save and retrieve Q&A responses across sessions using a loca" +
     "l SQLite database.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8859657109427e8bae099ece2a23d6c1dcf6290c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f11746b2645741e4e1a40c46fb80fd660746e407")]
 [assembly: System.Reflection.AssemblyProductAttribute("AiMemoryMcp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AiMemoryMcp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

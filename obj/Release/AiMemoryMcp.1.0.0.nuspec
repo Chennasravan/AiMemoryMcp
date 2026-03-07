@@ -12,7 +12,7 @@
     <packageTypes>
       <packageType name="DotnetTool" />
     </packageTypes>
-    <repository type="git" url="https://github.com/sravanchenna/AiMemoryMcp" commit="8859657109427e8bae099ece2a23d6c1dcf6290c" />
+    <repository type="git" url="https://github.com/sravanchenna/AiMemoryMcp" commit="f11746b2645741e4e1a40c46fb80fd660746e407" />
     <frameworkReferences>
       <group targetFramework="net8.0">
         <frameworkReference name="Microsoft.AspNetCore.App" />
