@@ -2309,7 +2309,7 @@
     "/home/sravan-chenna/.nuget/packages/": {}
   },
   "project": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "restore": {
       "projectUniqueName": "/home/sravan-chenna/Projects/AiMemoryMCP/AiMemoryMcp/AiMemoryMcp.csproj",
       "projectName": "AiMemoryMcp",
